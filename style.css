@@ -1,0 +1,161 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+
+
+* {
+    margin:0%;
+    padding:0%;
+    box-sizing: border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body {
+    background-color: whitesmoke;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.main-container {
+    background-color: orange ;
+    width: 100%;
+    max-width: 670px;
+    padding: 20px;
+    border-radius: 25px;
+    box-shadow: 0 0 7px 7px rgb(0 0 0 / 20%);
+    min-height: 300px;
+}
+
+/* Style the actual text inside the heading */
+.heading h1 {
+    margin: 0; /* Strips away heavy default browser H1 margins */
+    margin-bottom: 5px;
+    Text-align: center;
+    font-size: 30px; /* Makes the title clean and bold */
+    color: honeydew;
+}
+
+.input-wrapper {
+    display: flex;
+    gap: 10px;
+}
+
+#todo-input {
+    margin-bottom: 20px;
+    width: 90%;
+    padding:5px;
+    border-radius: 5px;
+    border: 3px solid transparent; 
+    outline: none; 
+}
+
+button {
+    background-color: white ;
+    color: black;
+    border: 3px solid transparent;
+    border-radius: 5px ;
+    cursor: pointer;
+    padding:10px ;
+    margin-bottom: 20px;
+}
+
+#todo-input::placeholder {
+    color:grey;
+}
+/* 
+#Task-list {
+    display: flex;
+    align-items: center;
+    justify-content: space-between ;
+    margin-top: 10px;
+    margin-bottom: 10px;
+
+} */
+
+/* 1. Ensure your base button has a smooth transition effect */
+#add-btn {
+  background-color: white;
+  color: black;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  
+  /* CRITICAL: Smooth out the movement so it doesn't look choppy */
+  transition: transform 0.1s ease, background-color 0.2s ease;
+}
+
+/* 2. The Press Animation (Triggers while clicking) */
+#add-btn:active {
+  transform: scale(0.95);       /* Slightly shrinks the button to 95% of its size */
+  background-color: whitesmoke;    /* Darkens the color slightly to look like a real shadow */
+}
+#add-btn:hover {
+   transform: scale(1.1);  
+}
+/* Style each task item row inside the <ul> */
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: white;    /* Subtle light gray card for the task */
+  padding: 8px 12px;
+  margin-bottom: 10px;         /* Space between individual tasks */
+  border-radius: 8px;
+  border-left: 5px solid black; /* Adds a clean blue accent bar on the left */
+  animation: fadeIn 0.3s ease;    /* Smoothly fades in when added */
+}
+
+.task-item span {
+  flex: 1;
+  padding: 0 4px;
+  font-size: 15px;
+  color: black;
+  word-break: break-word;        /* Prevents massive words from breaking layout */
+}
+
+.task-item.completed span {
+  text-decoration: line-through;
+  color: #777;
+  opacity: 0.8;
+}
+
+/* Style the task action buttons */
+.delete-btn,
+.edit-btn,
+.complete-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 0.1em 0.1em;
+  margin: 0;
+  transition: transform 0.1s ease;
+}
+
+.complete-btn {
+  font-size: large;
+}
+
+.delete-btn:hover,
+.edit-btn:hover,
+.complete-btn:hover {
+  transform: scale(1.3);        /* Slightly inflates the emoji on hover */
+}
+
+.task-item input.edit-input {
+  flex: 1;
+  margin-right: 10px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-family: inherit;
+  font-size: 14px;
+}
+/* Quick optional animation for smoothness */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
