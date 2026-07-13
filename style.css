@@ -11,15 +11,16 @@
 
 body {
     background-color: whitesmoke;
-    width: 100vw;
-    height: 100vh;
+    width: 100%;
+    min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: 20px;
 }
 
 .main-container {
-    background-color: orange ;
+    background-color: orange;
     width: 100%;
     max-width: 670px;
     padding: 20px;
@@ -32,7 +33,7 @@ body {
 .heading h1 {
     margin: 0; /* Strips away heavy default browser H1 margins */
     margin-bottom: 5px;
-    Text-align: center;
+    text-align: center;
     font-size: 30px; /* Makes the title clean and bold */
     color: honeydew;
 }
@@ -40,15 +41,18 @@ body {
 .input-wrapper {
     display: flex;
     gap: 10px;
+    flex-wrap: wrap;
 }
 
 #todo-input {
     margin-bottom: 20px;
-    width: 90%;
-    padding:5px;
+    width: 100%;
+    flex: 1 1 220px;
+    min-width: 0;
+    padding: 5px;
     border-radius: 5px;
-    border: 3px solid transparent; 
-    outline: none; 
+    border: 3px solid transparent;
+    outline: none;
 }
 
 button {
@@ -93,7 +97,7 @@ button {
   background-color: whitesmoke;    /* Darkens the color slightly to look like a real shadow */
 }
 #add-btn:hover {
-   transform: scale(1.1);  
+   transform: scale(1.05);
 }
 /* Style each task item row inside the <ul> */
 .task-item {
@@ -104,8 +108,9 @@ button {
   padding: 8px 12px;
   margin-bottom: 10px;         /* Space between individual tasks */
   border-radius: 8px;
-  border-left: 5px solid black; /* Adds a clean blue accent bar on the left */
+  border-left: 5px solid black; /* Adds a clean accent bar on the left */
   animation: fadeIn 0.3s ease;    /* Smoothly fades in when added */
+  flex-wrap: wrap;
 }
 
 .task-item span {
@@ -158,4 +163,43 @@ button {
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(5px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 600px) {
+  .main-container {
+    padding: 16px;
+  }
+
+  .heading h1 {
+    font-size: 26px;
+  }
+
+  .input-wrapper {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  #add-btn {
+    width: 100%;
+    min-height: 45px;
+  }
+
+  .task-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .task-item span,
+  .task-item input.edit-input {
+    width: 100%;
+  }
+
+  .task-item input.edit-input {
+    margin-right: 0;
+  }
+
+  .task-item button {
+    width: auto;
+  }
 }
